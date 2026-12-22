@@ -33,3 +33,11 @@ jobs:
           python tests/check_design_contract.py
           python tests/check_ip_boundary.py
           python -m compileall -q src
+
+  # main の必須チェック名。このワークフローのジョブが全部成功した時だけ成功にする。
+  all-green:
+    if: always()
+    needs: [deterministic-core]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.deterministic-core.result }}" = success
