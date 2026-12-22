@@ -1,5 +1,7 @@
 # 公開前チェック
 
+> 2026-12-22 から、このリポジトリでは repo-preflight と AI Ratchet Gate を使っていません。以下は当時の記録です。
+
 <!-- repo-preflight:review-record -->
 
 このリポジトリを公開・共有・提出する前に、次を確認する。
@@ -15,7 +17,6 @@
 ## 安全
 
 - [ ] secret scan と personal path scan が通過した。
-- [ ] `ai-ratchet-gate` が通過した。
 - [ ] 実運用の攻撃・監視・標的化を助長する内容がない。
 
 ## GitHub
@@ -25,16 +26,6 @@
 - [ ] 何がWeb全体に見えるかを確認した。
 - [ ] 可視性変更は、対象repoと操作を明示して人間承認した。
 
-## ローカルでの名義検査
+## 名義の確認
 
-許可名義は `.repo-preflight/public-identities.json`、非公開型検査の許可設定は
-`.repo-preflight/identity-policy.json` に置く。公開用 noreply 名義と依存更新 bot だけを許可する。
-共同作者行は許可しない。ローカルフックも同じ名簿を指定する。
-
-```sh
-export REPO_PREFLIGHT_HOME=/path/to/repo-preflight
-export PREFLIGHT_PRIVATE_PATTERNS_FILE="$PWD/.repo-preflight/identity-policy.json"
-export PATH="/path/to/gitleaks-bin:$PATH"
-python3 "$REPO_PREFLIGHT_HOME/scripts/readiness_scan.py" --repo . \
-  --allowed-identities .repo-preflight/public-identities.json
-```
+コミットの作者・コミッターが公開用の noreply 名義（または依存更新 bot）だけで、共同作者行が無いことを確認する。
