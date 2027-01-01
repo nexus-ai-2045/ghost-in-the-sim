@@ -1,6 +1,6 @@
 # ADR-007: PR候補と独立したbase側リポジトリゲート
 
-- Status: accepted
+- Status: superseded（2026-12-22。repo-preflight と AI Ratchet Gate を外し、この ADR の2つの workflow と検査器も削除した）
 - Date: 2026-08-24
 
 ## Context
